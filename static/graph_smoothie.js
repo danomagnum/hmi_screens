@@ -72,6 +72,8 @@
 
     var chart = new SmoothieChart({
       millisPerPixel: millisPerPixel,
+      // Go straight to the right scale. Easing into it takes minutes at this render rate.
+      scaleSmoothing: 1,
       grid: {
         strokeStyle: "rgba(0, 0, 0, 0.15)",
         fillStyle: "rgba(255, 255, 255, 0.0)",
