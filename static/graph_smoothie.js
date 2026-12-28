@@ -53,19 +53,19 @@
       return;
     }
 
-    var pencolor = element.getAttribute("data-pencolor") || "#000000";
-    var secs = parseNumber(element.getAttribute("data-secs"));
+    var pencolor = element.getAttribute("hmi-pencolor") || "#000000";
+    var secs = parseNumber(element.getAttribute("hmi-secs"));
     if (!isFinite(secs) || secs <= 0) {
       secs = 60;
     }
 
-    var minValue = parseNumber(element.getAttribute("data-min"));
-    var maxValue = parseNumber(element.getAttribute("data-max"));
+    var minValue = parseNumber(element.getAttribute("hmi-min"));
+    var maxValue = parseNumber(element.getAttribute("hmi-max"));
 
     var rect = resizeCanvasForDpr(element);
     var millisPerPixel = computeMillisPerPixel(secs, rect.width);
 
-    var delay = parseNumber(element.getAttribute("data-update-rate"));
+    var delay = parseNumber(element.getAttribute("hmi-update-rate"));
     if (!isFinite(delay) || delay <= 0) {
       delay = 500;
     }
@@ -110,20 +110,16 @@
     };
 
     allGraphs.push(element);
-
-    var initialValue = parseFloat(element.textContent);
-    if (isFinite(initialValue)) {
-      series.append(Date.now(), initialValue);
-    }
   }
 
-  function appendValue(element) {
+  function appendValue(element, value) {
     var state = element._smoothieState;
     if (!state) {
       return;
     }
 
-    var val = parseFloat(element.textContent);
+    // Number() rather than parseFloat() so that bools graph as 0 and 1.
+    var val = Number(value);
     if (!isFinite(val)) {
       return;
     }
@@ -174,14 +170,8 @@
   function watchGraph(element) {
     initGraph(element);
 
-    var observer = new MutationObserver(function () {
-      appendValue(element);
-    });
-
-    observer.observe(element, {
-      characterData: true,
-      childList: true,
-      subtree: true
+    element.addEventListener("hmi:update", function (event) {
+      appendValue(element, event.detail.value);
     });
   }
 
@@ -198,13 +188,13 @@
   }
 
   function resizeAllGraphs() {
-    var elements = document.getElementsByClassName("graph");
+    var elements = document.querySelectorAll("[hmi-graph]");
     Array.prototype.forEach.call(elements, resizeGraph);
     renderAll();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var elements = document.getElementsByClassName("graph");
+    var elements = document.querySelectorAll("[hmi-graph]");
     Array.prototype.forEach.call(elements, watchGraph);
     startRendering();
   });

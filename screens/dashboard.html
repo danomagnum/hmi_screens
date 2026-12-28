@@ -5,9 +5,9 @@
 	<div class="sectionheader">
 		Inside
 	</div>
-		<div class="autoload_value" style="display:inline"  data-target="GaragePLC/Program:RpiTempHum1.Temperature" data-format="%.0f F"></div>
+		<div style="display:inline"  hmi-read="GaragePLC/Program:RpiTempHum1.Temperature" hmi-format="%.0f F"></div>
 
-		<div class="autoload_value" style="display:inline"  data-target="GaragePLC/Program:RpiTempHum1.Humidity" data-format="%.0f F"></div>
+		<div style="display:inline"  hmi-read="GaragePLC/Program:RpiTempHum1.Humidity" hmi-format="%.0f F"></div>
 </div>
 
 <div class="flexvert card" style="width: 28%;">
@@ -15,9 +15,9 @@
 		Outside
 	</div>
 
-	<div class="autoload_value" style="display:inline"  data-target="GaragePLC/Program:Shed.Temp2" data-format="%.0f F"></div>
+	<div style="display:inline"  hmi-read="GaragePLC/Program:Shed.Temp2" hmi-format="%.0f F"></div>
 
-	<div class="autoload_value" style="display:inline"  data-target="GaragePLC/Program:Shed.RH2" data-format="%.0f %%"></div>
+	<div style="display:inline"  hmi-read="GaragePLC/Program:Shed.RH2" hmi-format="%.0f %%"></div>
 </div>
 
 <div class="flexvert card" style="width: 37%;">
@@ -25,10 +25,10 @@
 		Garage
 	</div>
 
-	<div class="autoload_value" style="display:inline"  data-target="GaragePLC/Program:garage.Temp" data-format="%.0f F"></div>
+	<div style="display:inline"  hmi-read="GaragePLC/Program:garage.Temp" hmi-format="%.0f F"></div>
 
-	<div class="autoload_value" style="display:inline"  data-target="GaragePLC/Program:garage.Pressure_InHG" data-format="%.2f inHg"></div>
-	<select class="autoload_value multistate_indicator" data-target="GaragePLC/Program:garage.HMI_Pressure_Status" value="0" >
+	<div style="display:inline"  hmi-read="GaragePLC/Program:garage.Pressure_InHG" hmi-format="%.2f inHg"></div>
+	<select hmi-read="GaragePLC/Program:garage.HMI_Pressure_Status" >
 		<option value="0"></option>
 		<option value="1" class="warn">&#x2191;</option>
 		<option value="2" class="warn">&#x2193;</option>
@@ -37,16 +37,16 @@
 </div>
 <div class="flexvert card" style="width: 30%;float:left;">
 	<p class="chart-title">Temp:</p>
-	<canvas class="autoload_value graph" data-target="GaragePLC/Program:AccuRite.InData.Temp" data-pencolor="#FF0000" width=100% height=20em  data-secs="43200" data-update-rate="60000"></canvas>
+	<canvas hmi-graph="GaragePLC/Program:AccuRite.InData.Temp" hmi-pencolor="#FF0000" width=100% height=20em  hmi-secs="43200" hmi-update-rate="60000"></canvas>
 	<br>
 	<p class="chart-title">Pressure:</p>
-	<canvas class="autoload_value graph" data-target="GaragePLC/Program:garage.Pressure_InHG" data-pencolor="#FF0000" width=100% height=20em  data-secs="43200" data-update-rate="60000"></canvas>
+	<canvas hmi-graph="GaragePLC/Program:garage.Pressure_InHG" hmi-pencolor="#FF0000" width=100% height=20em  hmi-secs="43200" hmi-update-rate="60000"></canvas>
 	<br>
 	<p class="chart-title">Humidity:</p>
-	<canvas class="autoload_value graph" data-target="GaragePLC/Program:AccuRite.InData.Humidity" data-pencolor="#FF0000" width=100% height=20em  data-secs="43200" data-update-rate="60000"></canvas>
+	<canvas hmi-graph="GaragePLC/Program:AccuRite.InData.Humidity" hmi-pencolor="#FF0000" width=100% height=20em  hmi-secs="43200" hmi-update-rate="60000"></canvas>
 	<br>
 	<p class="chart-title">Wind:</p>
-	<canvas class="autoload_value graph" data-target="GaragePLC/Program:AccuRite.FilteredWindSpeed" data-pencolor="#FF0000" width=100% height=20em data-min="0", data-secs="43200" data-update-rate="60000"></canvas>
+	<canvas hmi-graph="GaragePLC/Program:AccuRite.FilteredWindSpeed" hmi-pencolor="#FF0000" width=100% height=20em hmi-min="0" hmi-secs="43200" hmi-update-rate="60000"></canvas>
 </div>
 
 <div class="flexvert card" style="width: 37%;float:right;">
@@ -54,13 +54,13 @@
 		WeatherStation
 	</div>
 
-	<div class="autoload_value" style="display:inline;font-size:200%;"  data-target="GaragePLC/Program:AccuRite.InData.Temp" data-format="%.0f F"></div>
+	<div style="display:inline;font-size:200%;"  hmi-read="GaragePLC/Program:AccuRite.InData.Temp" hmi-format="%.0f F"></div>
 
-	<div class="autoload_value" style="display:inline"  data-target="GaragePLC/Program:AccuRite.InData.Humidity" data-format="%.2f %%"></div>
+	<div style="display:inline"  hmi-read="GaragePLC/Program:AccuRite.InData.Humidity" hmi-format="%.2f %%"></div>
 
-	<div class="autoload_value" style="display:inline"  data-target="GaragePLC/Program:AccuRite.InData.WindSpeed" data-format="%.2f mph"></div>
+	<div style="display:inline"  hmi-read="GaragePLC/Program:AccuRite.InData.WindSpeed" hmi-format="%.2f mph"></div>
 
-	<select class="autoload_value multistate_indicator" data-target="GaragePLC/Program:AccuRite.WindDir" value="0" style="font-size: xxx-large;">
+	<select hmi-read="GaragePLC/Program:AccuRite.WindDir" style="font-size: xxx-large;">
 		<option value="0">South</option>
 		<option value="1">SouthWest</option>
 		<option value="2">West</option>
@@ -71,7 +71,7 @@
 		<option value="7">SouthEast</option>
 	</select>
 
-	<div class="autoload_value" style="display:inline"  data-target="GaragePLC/Program:AccuRite.RainDelta" data-format="%.2f in"></div>
+	<div style="display:inline"  hmi-read="GaragePLC/Program:AccuRite.RainDelta" hmi-format="%.2f in"></div>
 
 </div>
 
