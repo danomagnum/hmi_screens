@@ -12,7 +12,7 @@
 <script type="text/javascript" src="/static/main.js"></script>
 </script>
 
-<body>
+<body hmi-historian="http://192.168.2.248:8000">
 {{ Body | safe }}
 
 
@@ -22,7 +22,7 @@ startup();
 </script>
 
 <div class="footer">
-<a href="/edit/{{screenid}}">Edit</a>
+{% if editable %}<a href="/edit/{{screenid}}">Edit</a>{% endif %}
 </div>
 </body>
 </html>
