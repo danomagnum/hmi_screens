@@ -1,24 +1,24 @@
 {% include 'nav.html'%}
 {% include 'analog_widgets.html' %}
 
-<div class="sidebyside" hmi-prefix="GaragePLC/Program:Smoker.">
+<div class="sidebyside" hmi-prefix="GaragePLC/Program:Smoker">
 <div class="flexvert card" style="width: 20%;">
 	<div class="sectionheader">
 		Cooker
 	</div>
 	<iframe hmi-trend="SmokerCookerTemp" hmi-hours="4" hmi-min="100" hmi-max="300" hmi-pencolor="#FF0000"></iframe>
-	<div hmi-read="Temp_Cooker" style="font-size:36" hmi-format="%.1f"></div>
-	<canvas hmi-graph="hopper_level" hmi-pencolor="#FF0000" width=200 height=200 hmi-min="0" hmi-max="100" hmi-secs="14400"></canvas>
-	<div hmi-read="hopper_level" style="font-size:36" hmi-format="%.1f"></div>
+	<div hmi-read=".Temp_Cooker" style="font-size:36" hmi-format="%.1f"></div>
+	<canvas hmi-graph=".hopper_level" hmi-pencolor="#FF0000" width=200 height=200 hmi-min="0" hmi-max="100" hmi-secs="14400"></canvas>
+	<div hmi-read=".hopper_level" style="font-size:36" hmi-format="%.1f"></div>
 </div>
 <div class="flexvert card" style="width: 20%;">
 	<div class="sectionheader">
 		Probes
 	</div>
-	<canvas hmi-graph="Temp_Probe1_EU" hmi-pencolor="#FF0000" width=200 height=200 hmi-min="100" hmi-max="500" hmi-secs="14400"></canvas>
-	<div hmi-read="Temp_Probe1_EU" style="font-size:36" hmi-format="%.1f"></div>
-	<canvas hmi-graph="Temp_Probe2_EU" hmi-pencolor="#FF0000" width=200 height=200 hmi-min="100" hmi-max="500" hmi-secs="14400"></canvas>
-	<div hmi-read="Temp_Probe2_EU" style="font-size:36" hmi-format="%.1f"></div>
+	<canvas hmi-graph=".Temp_Probe1_EU" hmi-pencolor="#FF0000" width=200 height=200 hmi-min="100" hmi-max="500" hmi-secs="14400"></canvas>
+	<div hmi-read=".Temp_Probe1_EU" style="font-size:36" hmi-format="%.1f"></div>
+	<canvas hmi-graph=".Temp_Probe2_EU" hmi-pencolor="#FF0000" width=200 height=200 hmi-min="100" hmi-max="500" hmi-secs="14400"></canvas>
+	<div hmi-read=".Temp_Probe2_EU" style="font-size:36" hmi-format="%.1f"></div>
 </div>
 
 <div class="flexvert card" style="width: 20%;">
@@ -26,17 +26,17 @@
 		Burner
 	</div>
 	<iframe hmi-trend="SmokerBurnerTemp" hmi-hours="4" hmi-min="100" hmi-max="1500" hmi-pencolor="#FF0000"></iframe>
-	<div hmi-read="Temp_Burner" style="font-size:36" hmi-format="%.1f"></div>
+	<div hmi-read=".Temp_Burner" style="font-size:36" hmi-format="%.1f"></div>
 </div>
 
 <div class="flexvert card" style="width: 20%;">
-	<div hmi-read="hmi_test"></div>
-	<select hmi-read="sts_Smoker_Module_RUnning">
+	<div hmi-read=".hmi_test"></div>
+	<select hmi-read=".sts_Smoker_Module_RUnning">
 		<option value="false" class="fail">Offline </option>
 		<option value="true" class="ok">Connected</option>
 	</select>
 
-	<select hmi-read="state">
+	<select hmi-read=".state">
 		<option value="0">Off</option>
 		<option value="10">Purge</option>
 		<option value="20">Ignite</option>
@@ -46,13 +46,13 @@
 		<option value="50">Ramp Down</option>
 		<option value="100">Shutdown</option>
 	</select>
-	<select hmi-read="hmi_Auger_Mode">
+	<select hmi-read=".hmi_Auger_Mode">
 		<option value="0" class="ng">Auger Unknown</option>
 		<option value="1" class="ok">Auger Auto</option>
 		<option value="2" >Auger Manual On</option>
 		<option value="3" >Auger Manual Off</option>
 	</select>
-	<select hmi-read="di_Door_Closed">
+	<select hmi-read=".di_Door_Closed">
 		<option value="false" class="ng">Lid Open</option>
 		<option value="true" >Lid Closed</option>
 	</select>
@@ -61,27 +61,27 @@
 
 <div class="flexvert card" style="width: 20%;">
 	<span class="label">Burner SP</span>
-	<input type="number" hmi-read="temp_sp" hmi-write="temp_sp">
+	<input type="number" hmi-read=".temp_sp" hmi-write=".temp_sp">
 	<span class="label">Cooker SP</span>
-	<input type="number" hmi-read="cooker_temp_sp" hmi-write="cooker_temp_sp">
+	<input type="number" hmi-read=".cooker_temp_sp" hmi-write=".cooker_temp_sp">
 	<hr style='width:90%; margin-top:30px'>
 	<span class="label">Autostart</span>
-	<button hmi-toggle="enable_autostart" hmi-press="1" hmi-release="0">Autostart</button>
-	<select hmi-read="enable_autostart">
+	<button hmi-toggle=".enable_autostart" hmi-press="1" hmi-release="0">Autostart</button>
+	<select hmi-read=".enable_autostart">
 		<option value="false">Off</option>
 		<option value="true" class="ok">On</option>
 	</select>
 	<span class="label">Autostart Time</span>
 	<div>
-		<input hmi-read="autostart_hour" hmi-write="autostart_hour" style='float:left; width:2em'>
+		<input hmi-read=".autostart_hour" hmi-write=".autostart_hour" style='float:left; width:2em'>
 		<span style='float:left'>:</span>
-		<input hmi-read="autostart_minute" hmi-write="autostart_minute" style='float:left; width:2em'>
+		<input hmi-read=".autostart_minute" hmi-write=".autostart_minute" style='float:left; width:2em'>
 	</div>
-	<button hmi-momentary="hmi_auger_purge" hmi-press="1" hmi-release="0">Auger Purge </button>
+	<button hmi-momentary=".hmi_auger_purge" hmi-press="1" hmi-release="0">Auger Purge </button>
 	<div class="sidebyside">
-		<div hmi-read="Auger_Purge_Timer.ACC"></div>
+		<div hmi-read=".Auger_Purge_Timer.ACC"></div>
 		<div>&nbsp;/&nbsp;</div>
-		<div hmi-read="Auger_Purge_Timer.PRE"></div>
+		<div hmi-read=".Auger_Purge_Timer.PRE"></div>
 	</div>
 </div>
 
